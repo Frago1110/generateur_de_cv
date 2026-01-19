@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Générateur de CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <main class="container-fluid py-5 my-5">
+      <div class="row justify-content-center">
+        <h1 class="mb-4 text-white fw-bold text-center my-5 mb-5 display-1">
+          Générateur de CV
+        </h1>
+        <section id="form-section" class="col-lg-6 col-xl-5 px-4 my-5">
+          <form id="form-cv" action="export.php" method="POST">
+            <div class="card mb-4 border-secondary glass-card">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-3 border-bottom pb-2 text-white">
+                  Informations générales
+                </h3>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="photo" class="form-label text-white"
+                      >Photo de profil</label
+                    >
+                    <div class="input-group">
+                      <input
+                        type="file"
+                        class="form-control custom-file-btn border-0"
+                        id="photo"
+                        name="photo"
+                        placeholder="votre-photo.png"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-white">Nom</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="name"
+                      name="name"
+                      placeholder="Votre nom"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-white">Prénom</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="first-name"
+                      name="first-name"
+                      placeholder="Votre prénom"
+                      required
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label text-white"
+                      >Titre professionnel</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="job-title"
+                      name="job-title"
+                      placeholder="Ex: Développeur Web Fullstack"
+                      required
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label text-white">Présentation</label>
+                    <textarea
+                      class="form-control"
+                      id="presentation-form"
+                      name="presentation"
+                      rows="3"
+                      placeholder="Parlez-nous de vous..."
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="col-12">
+                    <label for="phone-number" class="form-label text-white"
+                      >Numéro de téléphone</label
+                    >
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone-number"
+                      name="phone-number"
+                      placeholder="Ex : 06 00 00 00 00"
+                      required
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label text-white">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      placeholder="emai@exemple.com"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-12">
+                    <label class="form-label text-white">Votre adresse</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="adress"
+                      name="adress"
+                      placeholder="Votre adresse"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4 border-secondary glass-card">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-3 border-bottom pb-2 text-white">
+                  Compétences
+                </h3>
+
+                <div id="skills-list">
+                  <div class="skill-item mb-3">
+                    <div class="input-group mb-2">
+                      <input
+                        type="text"
+                        class="form-control skill-name"
+                        name="skills_name[]"
+                        placeholder="Ex: PHP, Adobe XD..."
+                        required
+                      />
+                    </div>
+
+                    <div class="mb-2">
+                      <div class="form-check form-check-inline">
+                        <input
+                          class="form-check-input skill-level"
+                          type="radio"
+                          name="skill_level_0"
+                          value="Débutant"
+                        />
+                        <label class="form-check-label text-white"
+                          >Débutant</label
+                        >
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input
+                          class="form-check-input skill-level"
+                          type="radio"
+                          name="skill_level_0"
+                          value="Intermédiaire"
+                        />
+                        <label class="form-check-label text-white"
+                          >Intermédiaire</label
+                        >
+                      </div>
+
+                      <div class="form-check form-check-inline">
+                        <input
+                          class="form-check-input skill-level"
+                          type="radio"
+                          name="skill_level_0"
+                          value="Expert"
+                        />
+                        <label class="form-check-label text-white"
+                          >Expert</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                  <button
+                    class="btn btn-primary py-2 fw-bold"
+                    type="button"
+                    id="add-skill-btn"
+                  >
+                    Ajouter
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4 border-secondary glass-card">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-3 border-bottom pb-2 text-white">
+                  Langues
+                </h3>
+
+                <div id="language-list">
+                  <div class="language-item mb-3">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Langue</label>
+                        <input
+                          type="text"
+                          class="form-control language-name"
+                          name="language_name[]"
+                          placeholder="Ex : Français"
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Niveau</label>
+                        <input
+                          type="text"
+                          class="form-control language-level"
+                          name="language_level[]"
+                          placeholder="Ex : Avancé (B2)"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                  <button
+                    class="btn btn-primary py-2 fw-bold"
+                    type="button"
+                    id="add-language-btn"
+                  >
+                    Ajouter
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4 border-secondary glass-card">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3 border-bottom py-3"
+                >
+                  <h3 class="h5 card-title mb-0 text-white text-uppercase">
+                    Expériences professionnelles
+                  </h3>
+                </div>
+
+                <div id="experience-list">
+                  <div class="experience-item mb-4 pb-3">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Poste</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          name="exp_poste[]"
+                          placeholder="Développeur..."
+                          required
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Entreprise</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          name="exp_entreprise[]"
+                          placeholder="Google, Freelance..."
+                          required
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white"
+                          >Date de début</label
+                        >
+                        <input
+                          type="date"
+                          class="form-control"
+                          name="exp_debut[]"
+                          required
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Date de fin</label>
+                        <input
+                          type="date"
+                          class="form-control"
+                          name="exp_fin[]"
+                          required
+                        />
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label text-white">Missions</label>
+                        <textarea
+                          class="form-control"
+                          name="exp_description[]"
+                          rows="2"
+                          placeholder="Mon travail consistait à ..."
+                          required
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                  <button
+                    type="button"
+                    class="btn btn-danger py-2 fw-bold d-none"
+                    id="remove-experience"
+                  >
+                    Supprimer
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-primary py-2 fw-bold"
+                    id="add-experience"
+                  >
+                    Ajouter
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4 border-secondary glass-card">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3 border-bottom py-3"
+                >
+                  <h3 class="h5 card-title mb-0 text-white text-uppercase">
+                    Formations
+                  </h3>
+                </div>
+
+                <div id="formation-list">
+                  <div class="formation-item mb-4">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Diplôme</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          name="form_titre[]"
+                          placeholder="Master IT..."
+                          required
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white"
+                          >Établissement</label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          name="form_ecole[]"
+                          placeholder="Université de Lille..."
+                          required
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Début</label>
+                        <input
+                          type="date"
+                          class="form-control"
+                          name="form_debut[]"
+                          required
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-white">Fin</label>
+                        <input
+                          type="date"
+                          class="form-control"
+                          name="form_fin[]"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                  <button
+                    type="button"
+                    class="btn btn-danger py-2 fw-bold d-none"
+                    id="remove-formation"
+                  >
+                    Supprimer
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-primary py-2 fw-bold"
+                    id="add-formation"
+                  >
+                    Ajouter
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="sticky-bottom py-3 border border-secondary m-auto glass-card d-flex justify-content-evenly gap-3 px-3 rounded"
+            >
+              <button
+                type="submit"
+                class="btn btn-primary flex-grow-1 py-2 fw-bold m-auto"
+              >
+                📄 Télécharger le CV (PDF)
+              </button>
+            </div>
+          </form>
+        </section>
+        <!-- ------------------------------------------------------------------------------------------------------------- -->
+        <section
+          id="preview-section"
+          class="col-lg-6 col-xl-7 d-none d-lg-block my-5"
+        >
+          <div
+            class="sticky-top p-4 border border-secondary glass-card rounded"
+          >
+            <div>
+              <div id="cv-doc" class="bg-white shadow-lg p-5">
+                <header class="border-bottom border-primary border-3 pb-3 mb-4">
+                  <table class="table table-borderless mb-0">
+                    <tr class="align-items-center">
+                      <td class="col-md-auto align-top" style="width: 140px">
+                        <img
+                          src="assets/img/pexels-fauxels-3183183.jpg"
+                          alt="Photo de profil"
+                          class="rounded-circle border"
+                          style="width: 120px; height: 120px; object-fit: cover"
+                        />
+                      </td>
+                      <td class="col-md align-top ps-3">
+                        <h2
+                          id="preview-nom-prenom"
+                          class="display-5 fw-bold text-dark mb-0"
+                        >
+                          Nom Prénom
+                        </h2>
+                        <p
+                          id="preview-headline"
+                          class="h4 text-primary fw-semibold mt-2"
+                        >
+                          Titre du Poste
+                        </p>
+                      </td>
+                      <td
+                        class="col-md-4 text-md-end text-secondary small align-top"
+                        style="width: 200px"
+                      >
+                        <div id="preview-contact">
+                          <p class="mb-0">email@exemple.com</p>
+                          <p class="mb-0">06 00 00 00 00</p>
+                          <p class="mb-0">Ville, France</p>
+                        </div>
+                      </td>
+                    </tr>
+                  </table>
+                </header>
+
+                <table class="table table-borderless mb-0">
+                  <tr>
+                    <td class="col-8 border-end align-top pe-3">
+                      <section class="mb-4">
+                        <h5
+                          class="text-uppercase fw-bold text-secondary border-bottom pb-1 mb-3"
+                          style="letter-spacing: 1px"
+                        >
+                          Profil
+                        </h5>
+                        <p id="preview-presentation" class="text-muted">
+                          Décrivez ici votre parcours et vos objectifs
+                          professionnels en quelques lignes.
+                        </p>
+                      </section>
+
+                      <section class="mb-4">
+                        <h5
+                          class="text-uppercase fw-bold text-secondary border-bottom pb-1 mb-3"
+                          style="letter-spacing: 1px"
+                        >
+                          Expériences
+                        </h5>
+                        <div id="preview-experiences">
+                          <div class="mb-3">
+                            <table class="table table-borderless mb-1">
+                              <tr>
+                                <td class="p-0">
+                                  <strong class="text-dark"
+                                    >Poste Occupé</strong
+                                  >
+                                </td>
+                                <td class="p-0 text-end">
+                                  <span class="text-muted small"
+                                    >2022 - Présent</span
+                                  >
+                                </td>
+                              </tr>
+                            </table>
+                            <div class="text-primary fw-medium">
+                              Nom de l'entreprise
+                            </div>
+                            <p class="small text-muted">
+                              Description des missions accomplies et résultats
+                              obtenus.
+                            </p>
+                          </div>
+                        </div>
+                      </section>
+
+                      <section>
+                        <h5
+                          class="text-uppercase fw-bold text-secondary border-bottom pb-1 mb-3"
+                          style="letter-spacing: 1px"
+                        >
+                          Formations
+                        </h5>
+                        <div id="preview-formations"></div>
+                      </section>
+                    </td>
+
+                    <td class="col-4 ps-4 align-top">
+                      <section class="mb-4">
+                        <h5
+                          class="text-uppercase fw-bold text-secondary mb-3 small"
+                        >
+                          Compétences
+                        </h5>
+                        <div id="preview-competences">
+                          <span
+                            class="badge bg-light text-primary border border-primary-subtle px-3 py-2 skill-placeholder"
+                            >Vos compétences</span
+                          >
+                        </div>
+                      </section>
+
+                      <section class="mb-4">
+                        <h5
+                          class="text-uppercase fw-bold text-secondary mb-3 small"
+                        >
+                          Langues
+                        </h5>
+
+                        <div id="preview-languages" class="small">
+                          <p class="text-muted">Vos langues apparaîtront ici</p>
+                        </div>
+                      </section>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
