@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -282,18 +282,26 @@
                           >Date de début</label
                         >
                         <input
-                          type="date"
+                          type="number"
                           class="form-control"
                           name="exp_debut[]"
+                          min="1900"
+                          max="2099"
+                          step="1"
+                          placeholder="Ex : 2024"
                           required
                         />
                       </div>
                       <div class="col-md-6">
                         <label class="form-label text-white">Date de fin</label>
                         <input
-                          type="date"
+                          type="number"
                           class="form-control"
                           name="exp_fin[]"
+                          min="1900"
+                          max="2099"
+                          step="1"
+                          placeholder="Ex : 2024"
                           required
                         />
                       </div>
@@ -367,18 +375,26 @@
                       <div class="col-md-6">
                         <label class="form-label text-white">Début</label>
                         <input
-                          type="date"
+                          type="number"
                           class="form-control"
                           name="form_debut[]"
+                          min="1900"
+                          max="2099"
+                          step="1"
+                          placeholder="Ex : 2024"
                           required
                         />
                       </div>
                       <div class="col-md-6">
                         <label class="form-label text-white">Fin</label>
                         <input
-                          type="date"
+                          type="number"
                           class="form-control"
                           name="form_fin[]"
+                          min="1900"
+                          max="2099"
+                          step="1"
+                          placeholder="Ex : 2024"
                           required
                         />
                       </div>
@@ -441,9 +457,7 @@
                         <h2
                           id="preview-nom-prenom"
                           class="display-5 fw-bold text-dark mb-0"
-                        >
-                          Nom Prénom
-                        </h2>
+                        ></h2>
                         <p
                           id="preview-headline"
                           class="h4 text-primary fw-semibold mt-2"
@@ -493,24 +507,15 @@
                             <table class="table table-borderless mb-1">
                               <tr>
                                 <td class="p-0">
-                                  <strong class="text-dark"
-                                    >Poste Occupé</strong
-                                  >
+                                  <strong class="text-dark"></strong>
                                 </td>
                                 <td class="p-0 text-end">
-                                  <span class="text-muted small"
-                                    >2022 - Présent</span
-                                  >
+                                  <span class="text-muted small"></span>
                                 </td>
                               </tr>
                             </table>
-                            <div class="text-primary fw-medium">
-                              Nom de l'entreprise
-                            </div>
-                            <p class="small text-muted">
-                              Description des missions accomplies et résultats
-                              obtenus.
-                            </p>
+                            <div class="text-primary fw-medium"></div>
+                            <p class="small text-muted"></p>
                           </div>
                         </div>
                       </section>
@@ -529,21 +534,18 @@
                     <td class="col-4 ps-4 align-top">
                       <section class="mb-4">
                         <h5
-                          class="text-uppercase fw-bold text-secondary mb-3 small"
+                          class="text-uppercase text-decoration-underline fw-bold text-secondary mb-3 small"
                         >
                           Compétences
                         </h5>
                         <div id="preview-competences">
-                          <span
-                            class="badge bg-light text-primary border border-primary-subtle px-3 py-2 skill-placeholder"
-                            >Vos compétences</span
-                          >
+                          <span class="text-muted">Vos compétences</span>
                         </div>
                       </section>
 
                       <section class="mb-4">
                         <h5
-                          class="text-uppercase fw-bold text-secondary mb-3 small"
+                          class="text-uppercase text-decoration-underline fw-bold text-secondary mb-3 small"
                         >
                           Langues
                         </h5>
