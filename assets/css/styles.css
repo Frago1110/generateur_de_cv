@@ -36,8 +36,35 @@ body {
 }
 
 #cv-doc {
-  min-height: 29.7cm;
-  height: auto;
-  width: 21cm;
+  container-type: inline-size;
+  container-name: cv;
+  width: 95%;
+  max-width: 21cm;
+  aspect-ratio: 21 / 29.7;
   margin: 0 auto;
+  padding: 2cqw !important;
+}
+
+#cv-doc h2 {
+  font-size: 5cqw;
+}
+
+#cv-doc h5 {
+  font-size: 2.5cqw;
+  margin-bottom: 1.5cqw !important;
+}
+
+#cv-doc p,
+#cv-doc td,
+#cv-doc span {
+  font-size: 2.8cqw;
+}
+
+#cv-doc img {
+  width: 15cqw !important;
+  height: 15cqw !important;
+}
+#cv-doc .section-title {
+  font-size: 3cqw !important;
+  margin-bottom: 1.5cqw !important;
 }
