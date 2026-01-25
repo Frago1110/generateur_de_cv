@@ -1,6 +1,6 @@
 # Générateur de CV en ligne
 
-## 📌 Description
+## Description
 
 Ce projet est une application web permettant de créer, personnaliser, prévisualiser et exporter un CV professionnel au format PDF.
 L’utilisateur remplit un formulaire, visualise son CV en temps réel, puis peut le télécharger en PDF.
@@ -9,7 +9,7 @@ Le projet a pour objectif de mettre en œuvre des compétences en développement
 
 ---
 
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 - HTML5
 - CSS3
@@ -21,50 +21,40 @@ Le projet a pour objectif de mettre en œuvre des compétences en développement
 
 ---
 
-## ⚙️ Prérequis
+## Prérequis
 
 Avant de lancer le projet, les éléments suivants doivent être installés sur la machine :
 
 - PHP (version 8.0 ou supérieure)
 - Composer
 
-### Vérification des installations
-
-```bash
-php -v
-composer -V
-
-📦 Installation
+## Installation
 
 Cloner le dépôt :
 
-git clone <url-du-repo>
-cd W-WEB-101-LIL-1-1-generateur_de_cv-5
+- git clone <url-du-repo>
+- cd W-WEB-101-LIL-1-1-generateur_de_cv-5
 
+## Installer les dépendances PHP :
 
-Installer les dépendances PHP :
-
-composer install
-
+- composer install
 
 Cette commande génère automatiquement le dossier vendor/ nécessaire au fonctionnement du projet.
 
-▶️ Lancement du projet
+## Lancement du projet
 
 Démarrer un serveur PHP local :
 
 php -S localhost:8000
 
-
 Puis ouvrir le projet dans un navigateur à l’adresse suivante :
 
 http://localhost:8000/index.html
 
-🧪 Utilisation
+## Utilisation
 
-Remplir le formulaire de création de CV
+- Remplir le formulaire de création de CV
 
-Visualiser le CV en temps réel sur la page
+- Visualiser le CV en temps réel sur la page
 
-Cliquer sur Exporter en PDF pour télécharger le CV généré
-```
+- Cliquer sur Exporter en PDF pour télécharger le CV généré
